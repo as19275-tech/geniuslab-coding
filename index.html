@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Little Piano — Genius Lab</title><style>*{box-sizing:border-box}body{margin:0;background:#fffdf8;color:#302b39;font:17px/1.6 system-ui,sans-serif}header,main{max-width:900px;margin:auto;padding:28px}header{padding-top:48px}h1{font-size:clamp(38px,7vw,70px);line-height:1.05;letter-spacing:-3px;margin:16px 0}h2{font-size:32px;line-height:1.2}h3{font-size:23px}small{font-weight:700;letter-spacing:2px}nav{display:flex;gap:10px;flex-wrap:wrap}button,a.btn{font:inherit;font-weight:650;border:1px solid #302b39;background:white;color:inherit;border-radius:8px;padding:9px 15px;cursor:pointer;text-decoration:none}button.active{background:#302b39;color:white}section{margin:40px 0;border-top:1px solid #ded7d0;padding-top:18px}.demo{background:#f5eee9;padding:22px;border-radius:14px}.keys{display:flex;position:relative;height:170px;margin:20px 0}.key{flex:1;min-width:0;border:2px solid white;border-radius:0 0 9px 9px;display:flex;align-items:flex-end;justify-content:center;padding:12px 0;cursor:pointer;font-weight:bold}.key:active{filter:brightness(.85)}.black{position:absolute;top:0;height:58%;width:8%;background:#39333d;border-radius:0 0 5px 5px;color:white;padding:0 0 8px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;z-index:2;border:0}.code{position:relative;background:#292735;color:#f8f4ff;border-radius:12px;padding:18px;overflow:hidden}.code button{float:right;font-size:13px;padding:5px 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;clear:both}input{accent-color:#9366a6} .challenge{background:#f9e8b7;padding:18px;border-radius:10px}footer{padding:30px;text-align:center;color:#6b6470} .hidden{display:none} .tag{color:#815b92} .note{display:inline-block;padding:8px 14px;background:#f0e3fa;margin:3px;border-radius:6px;font-weight:bold}</style><header><small>GENIUS LAB / CREATIVE CODING WITH EVA</small><h1>My Little Piano<span style="color:#ac79ba">.</span></h1><p>Two days. Twelve notes. One instrument made by you.</p><nav><button id="tab1" class="active" onclick="show(1)">01 · Draw a piano</button><button id="tab2" onclick="show(2)">02 · Make music</button><a class="btn" href="https://editor.p5js.org/" target="_blank">Open p5.js editor ↗</a></nav></header><main><article id="s1"><h2>Session 1 — Draw your own piano</h2><p class="tag">Shapes, coordinates and for loops</p><section><h3>01 / Real Piano Exploration</h3><p>Leave your computer for a moment. Let's gather around a real piano!</p><ol><li>Find a group of two black keys, then a group of three.</li><li>Find C: the white key immediately to the left of two black keys. Find another C higher up.</li><li>Play C, D, E, F, G, A, B, then the next C. Sing Do, Re, Mi, Fa, Sol, La, Ti, Do.</li><li>Ask our pianist volunteer to demonstrate. Everyone takes a turn playing a few keys.</li><li>Try C and the black key next to it (C sharp). Can you hear the small difference? Find the places with no black key: E–F and B–C.</li></ol><div class="demo"><b>Remember the pattern: 2 + 3</b><div class="keys" id="preview"></div><p>Seven white keys and five black keys make twelve different notes before the pattern repeats. Can we draw this pattern with code?</p></div></section><section><h3>02 / Draw one key</h3><p>A rectangle needs four numbers: x, y, width and height. Change x to move it sideways.</p><div class="code" data-code="one"></div></section><section><h3>03 / Let the computer repeat</h3><p>A for loop repeats instructions. The number i starts at 0 and grows by 1 each time. Every key moves 60 pixels to the right.</p><div class="demo"><label>How many keys? <strong id="num">7</strong> <input id="count" type="range" min="1" max="7" value="7" oninput="loopDemo()"></label><div class="keys" id="loop"></div><code id="looptext"></code></div><div class="code" data-code="loop"></div></section><section><h3>04 / Draw the black keys</h3><p>Draw the white keys first. Then use a second loop to draw black keys on top. Start i at 1, skip i = 3 (between E and F), and stop before 7 (after B). Subtract 17 to center each black key on the boundary. Try this second loop before copying the full sketch.</p><div class="code" data-code="blackloop"></div><p>The full sketch adds labels and lets you customize colors.</p><div class="code" data-code="piano"></div><div class="challenge"><b>Make it yours!</b><p>Change three colors, change the title, or decorate the space above the keys. Can you explain what i * 60 does?</p></div></section><section><h3>05 / Customize, save and share</h3><p>Save your sketch or copy your code somewhere safe. Tomorrow we will turn these shapes into real musical notes.</p></section></article><article id="s2" class="hidden"><h2>Session 2 — Make your piano sing</h2><p class="tag">Sound, pitch and interaction</p><div class="demo"><b>Try the instrument!</b><div class="keys" id="play"></div><p>Tap any white or black key to hear its note. A sharp (♯) raises a note by a half step; a flat (♭) lowers it by a half step. C♯ and D♭ are the same piano key.</p></div><section><h3>01 / What is pitch?</h3><p>Sound is made by vibrations. Faster vibrations make a higher pitch. Slower vibrations make a lower pitch. Try the slider and listen.</p><div class="demo"><label>Frequency: <strong id="hz">262</strong> Hz <input id="freq" type="range" min="100" max="800" value="262" oninput="document.getElementById('hz').textContent=this.value"></label> <button onclick="tone(+document.getElementById('freq').value)">Hear it</button></div></section><section><h3>02 / Give each key a note</h3><p>Our seven white keys and five black keys need twelve frequencies. An array is a list. The first item is number 0, just like our loop.</p><div id="notes"></div><div class="code" data-code="freq"></div></section><section><h3>03 / Make it interactive</h3><p>Open yesterday’s sketch. Check that p5.sound is loaded in index.html. If it is missing, add the p5.sound library compatible with your p5.js version before sketch.js. Use the complete code below; keep your own colors and title.</p><p>When we click, check the black keys first because they sit on top of the white keys. If no black key was clicked, floor(mouseX / 60) finds the white key number. Click to play; release to stop.</p><div class="code" data-code="sound"></div></section><section><h3>04 / Your first concert</h3><p>Try this familiar melody. Hold the last note of each line a little longer.</p><div id="song"></div><div class="challenge"><b>Composer challenge</b><p>Try C, C♯, D, D♯, E to hear five half steps in a row. Then invent a four-note melody using at least one black key. Give it a name. Play it for a partner while they clap a steady beat. Switch roles!</p></div></section></article></main><footer>Made for curious musicians and creative coders · Genius Lab</footer><script>
+const colors=['#f3a9bf','#f5c6a0','#f5df91','#bde0b7','#add8e8','#c8b8e9','#e7b6db'],names=['C','D','E','F','G','A','B'],freqs=[261.63,293.66,329.63,349.23,392,440,493.88];const blackNames=["C♯","D♯","F♯","G♯","A♯"], blackFreqs=[277.18,311.13,369.99,415.30,466.16], boundaries=[1,2,4,5,6];let ctx;function tone(f){ctx ||= new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.55);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.56)}function keys(id,n=7,play=false,black=false){let el=document.getElementById(id);el.replaceChildren();for(let i=0;i<n;i++){let k=document.createElement('button');k.className='key';k.style.background=colors[i];k.textContent=id==='loop'?'i = '+i:names[i];if(play)k.onclick=()=>tone(freqs[i]);el.append(k)}if(black)for(let j=0;j<5;j++){let i=boundaries[j];let b=document.createElement('button');b.className='black';b.style.left=(i/7*100-4)+'%';b.textContent=blackNames[j];b.setAttribute('aria-label',blackNames[j]);if(play)b.onclick=()=>tone(blackFreqs[j]);el.append(b)}}function loopDemo(){let n=+document.getElementById('count').value;document.getElementById('num').textContent=n;document.getElementById('looptext').textContent=`for (let i = 0; i < ${n}; i++)`;keys('loop',n)}function show(n){for(let i of [1,2]){document.getElementById('s'+i).classList.toggle('hidden',i!==n);document.getElementById('tab'+i).classList.toggle('active',i===n)}}keys('preview',7,false,true);keys('play',7,true,true);loopDemo();document.getElementById('notes').innerHTML=names.map((n,i)=>`<span class="note">${n}: ${freqs[i]} Hz</span>`).join('')+blackNames.map((n,i)=>`<span class="note" style="background:#39333d;color:white">${n}: ${blackFreqs[i]} Hz</span>`).join('');document.getElementById('song').innerHTML=['C C G G A A G','F F E E D D C'].map(s=>'<p>'+s.split(' ').map(n=>`<span class="note" style="background:${colors[names.indexOf(n)]}">${n}</span>`).join('')+'</p>').join('');
+const one=`function setup() {
+  createCanvas(420, 300);
+  background(255);
+  fill('pink');
+  rect(0, 100, 60, 180);
+}`;const loop=`function setup() {
+  createCanvas(420, 300);
+  background(255);
+  for (let i = 0; i < 7; i++) {
+    fill('pink');
+    rect(i * 60, 100, 60, 180);
+  }
+}`;const piano=`let colors = ['pink', 'orange', 'khaki',
+  'lightgreen', 'skyblue', 'plum', 'violet'];
+let names = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+
+function setup() {
+  createCanvas(420, 300);
+}
+
+function draw() {
+  background(255, 245, 240);
+  textAlign(CENTER);
+  textSize(24);
+  fill(60);
+  text('My Little Piano', 210, 50);
+
+  for (let i = 0; i < 7; i++) {
+    stroke(255);
+    fill(colors[i]);
+    rect(i * 60, 100, 60, 180, 5);
+    fill(60);
+    text(names[i], i * 60 + 30, 250);
+  }
+
+  // Black keys: two, then three
+  fill(40);
+  noStroke();
+  for (let i = 1; i < 7; i++) {
+    if (i != 3) {
+      fill(40);
+      rect(i * 60 - 17, 100, 34, 100, 4);
+      fill(255);
+      textSize(12);
+      text(["", "C♯", "D♯", "", "F♯", "G♯", "A♯"][i], i * 60, 190);
+    }
+  }
+}`;const blackloop=`// Add after drawing the white keys
+fill(40);
+noStroke();
+for (let i = 1; i < 7; i++) {
+  if (i != 3) {
+    rect(i * 60 - 17, 100, 34, 100, 4);
+  }
+}`;const freq=`let notes = [261.63, 293.66, 329.63, 349.23, 392, 440, 493.88];
+let blackNotes = [277.18, 311.13, 369.99, 415.30, 466.16];
+let blackPositions = [1, 2, 4, 5, 6];`;const sound=`let sound;
+let started = false;
+${freq}
+${piano.replace('createCanvas(420, 300);','createCanvas(420, 300);\n  sound = new p5.Oscillator("sine");\n  sound.amp(0);')}
+
+async function mousePressed() {
+  if (mouseX >= 0 && mouseX < 420 &&
+      mouseY >= 100 && mouseY < 280) {
+    let frequency = notes[floor(mouseX / 60)];
+    // Check the black keys first
+    for (let i = 0; i < 5; i++) {
+      let x = blackPositions[i] * 60 - 17;
+      if (mouseX >= x && mouseX < x + 34 && mouseY < 200) {
+        frequency = blackNotes[i];
+      }
+    }
+    await userStartAudio();
+    if (!started) {
+      sound.start();
+      started = true;
+    }
+    sound.freq(frequency);
+    if (mouseIsPressed) sound.amp(0.25, 0.02);
+  }
+}
+
+function mouseReleased() {
+  sound.amp(0, 0.1);
+}`;const codes={one,loop,blackloop,piano,freq,sound};document.querySelectorAll('[data-code]').forEach(el=>{let b=document.createElement('button');b.textContent='Copy code';let p=document.createElement('pre');p.textContent=codes[el.dataset.code];b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied!'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected — press Ctrl/Cmd+C'}};el.append(b,p)});
+</script></html>
